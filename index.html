@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CarRent Clasic — Rental Mobil Generasi Baru</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="#beranda" class="logo" onclick="showView('landing')">
+          <span class="logo-dot"></span> CarRent Clasic
+        </a>
+        <nav class="nav-links">
+          <a href="#armada" onclick="showView('landing')">Armada</a>
+          <a href="#keunggulan" onclick="showView('landing')">Keunggulan</a>
+          <a href="#cara-sewa" onclick="showView('landing')">Cara Sewa</a>
+          <a href="#kontak" onclick="showView('landing')">Kontak</a>
+        </nav>
+        <div id="nav-auth-area" class="nav-auth-group">
+          <a
+            href="#login"
+            class="btn-outline-sm icon-inline"
+            onclick="
+              event.preventDefault();
+              showView('login');
+            "
+          >
+            <i data-feather="log-in"></i> Masuk
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= VIEW 1: LANDING PAGE ================= -->
+    <main id="view-landing">
+      <!-- HERO SECTION -->
+      <section id="beranda" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="badge icon-inline">
+              <i data-feather="zap"></i> RENTAL MOBIL GENERASI BARU
+            </span>
+            <h1>
+              Sewa mobil, rasa <span class="text-accent">masa depan.</span>
+            </h1>
+            <p class="hero-desc">
+              Pilih unit, atur jadwal, dan berangkat. Proses digital yang cepat
+              dengan mobil terawat untuk setiap perjalanan.
+            </p>
+            <div class="hero-actions">
+              <button
+                class="btn-primary icon-inline"
+                onclick="showView('step1')"
+              >
+                Lihat Armada <i data-feather="arrow-right"></i>
+              </button>
+              <a href="#cara-sewa" class="btn-secondary">Cara Sewa</a>
+            </div>
+          </div>
+
+          <!-- HERO VISUAL CARD (CRC // 01) -->
+          <div class="hero-visual">
+            <div class="status-card">
+              <div class="status-header">
+                <span class="code-tag">CRC // 01</span>
+                <span class="status-pill">● SIAP JALAN</span>
+              </div>
+              <div class="car-illustration">
+                <img
+                  src="assets/img/mobil/nissan-skyline-gtr-r34.jpg"
+                  alt="Featured Car"
+                  class="hero-car-img"
+                  onerror="this.style.display = 'none'"
+                />
+              </div>
+              <div class="status-footer">
+                <div>
+                  <small>Armada Tersedia</small>
+                  <strong id="hero-available-count">15 Unit Siap Jalan</strong>
+                </div>
+                <span class="highlight-num">24/7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEARCH / FILTER BAR -->
+        <div class="container">
+          <form class="booking-bar" onsubmit="handleSearchSubmit(event)">
+            <div class="form-group">
+              <label>Lokasi ambil</label>
+              <input
+                type="text"
+                id="search-lokasi"
+                placeholder="Kota atau bandara"
+                value="Jakarta Selatan"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Tanggal ambil</label>
+              <input type="date" id="search-ambil" required />
+            </div>
+            <div class="form-group">
+              <label>Tanggal kembali</label>
+              <input type="date" id="search-kembali" required />
+            </div>
+            <button type="submit" class="btn-primary btn-search icon-inline">
+              <i data-feather="search"></i> Cari Mobil
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ARMADA SECTION -->
+      <section id="armada" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">ARMADA</span>
+            <h2>Pilih kendaraanmu</h2>
+          </div>
+
+          <div class="cards-grid" id="landing-category-grid">
+            <!-- Diisi otomatis lewat app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- KEUNGGULAN SECTION -->
+      <section id="keunggulan" class="section bg-purple-soft">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">KEUNGGULAN</span>
+            <h2>Dibuat untuk perjalanan modern</h2>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-icon"><i data-feather="zap"></i></div>
+              <h4>Booking cepat</h4>
+              <p>Pesan online dalam hitungan menit, tanpa antre.</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i data-feather="shield"></i></div>
+              <h4>Aman & terawat</h4>
+              <p>Setiap unit diperiksa sebelum diserahkan kepadamu.</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i data-feather="headphones"></i></div>
+              <h4>Layanan 24 jam</h4>
+              <p>Bantuan jalan dan dukungan pelanggan kapan saja.</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i data-feather="credit-card"></i></div>
+              <h4>Bayar fleksibel</h4>
+              <p>Pilihan pembayaran digital yang mudah dan transparan.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARA SEWA (3 LANGKAH) -->
+      <section id="cara-sewa" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">ALUR PEMESANAN</span>
+            <h2>Sewa dalam 3 langkah</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">01</span>
+              <h3>Pilih mobil</h3>
+              <p>Tentukan lokasi, tanggal, dan unit favoritmu.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">02</span>
+              <h3>Konfirmasi</h3>
+              <p>Lengkapi data dan selesaikan pembayaran online.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">03</span>
+              <h3>Berangkat</h3>
+              <p>Ambil kunci dan nikmati perjalananmu.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= VIEW 2: LANGKAH 1 DARI 3 ================= -->
+    <section id="view-step1" class="section flow-section hidden">
+      <div class="container">
+        <button class="back-link icon-inline" onclick="showView('landing')">
+          <i data-feather="arrow-left"></i> Kembali ke beranda
+        </button>
+        <div class="section-header">
+          <span class="section-tag">LANGKAH 1 DARI 3</span>
+          <h2>Pilih mobilmu</h2>
+          <p>Pilih jenis mobil dulu, lalu pilih merek dan modelnya.</p>
+        </div>
+
+        <div class="cards-grid" id="step1-category-grid">
+          <!-- Diisi otomatis lewat app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: LANGKAH 2 DARI 3 ================= -->
+    <section id="view-step2" class="section flow-section hidden">
+      <div class="container">
+        <button class="back-link icon-inline" onclick="showView('step1')">
+          <i data-feather="arrow-left"></i> Semua jenis mobil
+        </button>
+        <div class="section-header">
+          <span class="section-tag">LANGKAH 2 DARI 3</span>
+          <h2 id="step2-title">Kategori Mobil</h2>
+          <p id="step2-subtitle">Pilih unit favoritmu.</p>
+        </div>
+
+        <div class="cards-grid" id="step2-list">
+          <!-- Diisi otomatis lewat app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: LANGKAH 3 DARI 3 (PEMBAYARAN) ================= -->
+    <section id="view-step3" class="section flow-section hidden">
+      <div class="container">
+        <button class="back-link icon-inline" onclick="showView('step2')">
+          <i data-feather="arrow-left"></i> Ganti mobil
+        </button>
+        <div class="section-header">
+          <span class="section-tag">LANGKAH 3 DARI 3</span>
+          <h2>Pembayaran</h2>
+          <p>Lengkapi data dan pilih metode pembayaran.</p>
+        </div>
+
+        <form class="checkout-grid" onsubmit="submitBooking(event)">
+          <div class="checkout-box">
+            <h3>Data penyewa</h3>
+            <div class="input-stack">
+              <div class="form-group">
+                <label>Nama lengkap</label>
+                <input
+                  type="text"
+                  id="book-nama"
+                  placeholder="Nama sesuai KTP"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input
+                  type="email"
+                  id="book-email"
+                  placeholder="nama@email.com"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Nomor telepon</label>
+                <input
+                  type="tel"
+                  id="book-telepon"
+                  placeholder="08xx xxxx xxxx"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Nomor SIM</label>
+                <input
+                  type="text"
+                  id="book-sim"
+                  placeholder="Nomor SIM A"
+                  required
+                />
+              </div>
+            </div>
+
+            <h3 class="mt-24">Metode pembayaran</h3>
+            <div class="payment-options">
+              <label class="pay-radio">
+                <input
+                  type="radio"
+                  name="payment"
+                  value="Transfer bank"
+                  checked
+                />
+                <span>Transfer bank</span>
+              </label>
+              <label class="pay-radio">
+                <input type="radio" name="payment" value="E-wallet" />
+                <span>E-wallet</span>
+              </label>
+              <label class="pay-radio">
+                <input
+                  type="radio"
+                  name="payment"
+                  value="Kartu kredit / debit"
+                />
+                <span>Kartu kredit / debit</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkout-box summary-box">
+            <h3>Ringkasan pesanan</h3>
+            <ul class="summary-list">
+              <li><span>Mobil</span><strong id="sum-car">-</strong></li>
+              <li><span>Plat Nomor</span><strong id="sum-plat">-</strong></li>
+              <li>
+                <span>Lokasi ambil</span
+                ><strong id="sum-lokasi">Jakarta Selatan</strong>
+              </li>
+              <li>
+                <span>Tanggal ambil</span><strong id="sum-ambil">-</strong>
+              </li>
+              <li>
+                <span>Tanggal kembali</span><strong id="sum-kembali">-</strong>
+              </li>
+              <li>
+                <span>Durasi</span><strong id="sum-durasi">1 hari</strong>
+              </li>
+            </ul>
+            <div class="summary-total">
+              <span>Total</span>
+              <strong id="sum-total">Rp 0</strong>
+            </div>
+            <button type="submit" class="btn-primary full-width">
+              Bayar Sekarang
+            </button>
+            <p class="secure-note icon-inline justify-center">
+              <i data-feather="lock"></i> Pembayaran diproses dengan aman.
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 5: HALAMAN MASUK & DAFTAR ================= -->
+    <section id="view-login" class="section auth-section hidden">
+      <div class="container">
+        <div class="auth-wrapper">
+          <button class="back-link icon-inline" onclick="showView('landing')">
+            <i data-feather="arrow-left"></i> Kembali ke beranda
+          </button>
+
+          <div class="auth-card">
+            <div class="auth-header">
+              <span class="section-tag">AKSES AKUN</span>
+              <h2 id="auth-title">Selamat datang kembali</h2>
+              <p id="auth-subtitle">
+                Masuk untuk mengelola pesanan atau armada rental.
+              </p>
+            </div>
+
+            <div class="auth-tabs">
+              <button
+                type="button"
+                class="auth-tab active"
+                id="tab-login"
+                onclick="switchAuthMode('login')"
+              >
+                Masuk
+              </button>
+              <button
+                type="button"
+                class="auth-tab"
+                id="tab-register"
+                onclick="switchAuthMode('register')"
+              >
+                Daftar Baru
+              </button>
+            </div>
+
+            <!-- FORM MASUK -->
+            <form
+              id="form-login"
+              class="auth-form"
+              onsubmit="handleLogin(event)"
+            >
+              <div class="form-group">
+                <label>Email</label>
+                <div class="input-with-icon">
+                  <i data-feather="mail"></i>
+                  <input
+                    type="email"
+                    id="login-email"
+                    placeholder="admin@carrentclasic.id"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label>Kata Sandi</label>
+                </div>
+                <div class="input-with-icon">
+                  <i data-feather="lock"></i>
+                  <input
+                    type="password"
+                    id="login-pass"
+                    placeholder="Default: password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pass"
+                    onclick="togglePassword('login-pass', this)"
+                  >
+                    <i data-feather="eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="role-selector">
+                <label class="role-pill">
+                  <input type="radio" name="role" value="penyewa" checked />
+                  <span>Penyewa</span>
+                </label>
+                <label class="role-pill">
+                  <input type="radio" name="role" value="admin" />
+                  <span>Admin / Petugas</span>
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                class="btn-primary full-width icon-inline justify-center"
+              >
+                <i data-feather="log-in"></i> Masuk Sekarang
+              </button>
+            </form>
+
+            <!-- FORM DAFTAR -->
+            <form
+              id="form-register"
+              class="auth-form hidden"
+              onsubmit="handleRegister(event)"
+            >
+              <div class="form-group">
+                <label>Nama Lengkap (Sesuai KTP)</label>
+                <div class="input-with-icon">
+                  <i data-feather="user"></i>
+                  <input
+                    type="text"
+                    id="reg-nama"
+                    placeholder="Nama lengkap"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Email</label>
+                <div class="input-with-icon">
+                  <i data-feather="mail"></i>
+                  <input
+                    type="email"
+                    id="reg-email"
+                    placeholder="nama@email.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Nomor WhatsApp / Telepon</label>
+                <div class="input-with-icon">
+                  <i data-feather="phone"></i>
+                  <input
+                    type="tel"
+                    id="reg-telepon"
+                    placeholder="08xx xxxx xxxx"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Buat Kata Sandi</label>
+                <div class="input-with-icon">
+                  <i data-feather="lock"></i>
+                  <input
+                    type="password"
+                    id="reg-pass"
+                    placeholder="Minimal 6 karakter"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pass"
+                    onclick="togglePassword('reg-pass', this)"
+                  >
+                    <i data-feather="eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="btn-primary full-width icon-inline justify-center"
+              >
+                <i data-feather="user-plus"></i> Buat Akun
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 6: DASHBOARD ADMIN (CRUD FULL) ================= -->
+    <section id="view-admin" class="section flow-section hidden">
+      <div class="container">
+        <div class="admin-topbar">
+          <div class="section-header" style="margin-bottom: 0">
+            <span class="section-tag">PANEL ADMINISTRATOR</span>
+            <h2>Manajemen Armada & Transaksi</h2>
+          </div>
+          <button class="btn-primary icon-inline" onclick="openCarModal()">
+            <i data-feather="plus"></i> Tambah Mobil Baru
+          </button>
+        </div>
+
+        <!-- TABEL CRUD ARMADA MOBIL -->
+        <div class="table-card mt-24">
+          <div class="table-card-header">
+            <h3>Daftar Unit Armada (CRUD Mobil)</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Foto & Plat</th>
+                  <th>Unit & Tahun</th>
+                  <th>Kategori</th>
+                  <th>Spesifikasi</th>
+                  <th>Harga / Hari</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-mobil-tbody">
+                <!-- Diisi otomatis lewat app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABEL KELOLA TRANSAKSI SEWA -->
+        <div class="table-card mt-24">
+          <div class="table-card-header">
+            <h3>Daftar Transaksi Penyewaan</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode Booking</th>
+                  <th>Penyewa</th>
+                  <th>Mobil</th>
+                  <th>Jadwal & Durasi</th>
+                  <th>Total Biaya</th>
+                  <th>Status Sewa</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-transaksi-tbody">
+                <!-- Diisi otomatis lewat app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 7: RIWAYAT PESANAN PENYEWA ================= -->
+    <section id="view-history" class="section flow-section hidden">
+      <div class="container">
+        <button class="back-link icon-inline" onclick="showView('landing')">
+          <i data-feather="arrow-left"></i> Kembali ke beranda
+        </button>
+        <div class="section-header">
+          <span class="section-tag">AKUN PENYEWA</span>
+          <h2>Riwayat Penyewaan Saya</h2>
+        </div>
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode Booking</th>
+                  <th>Unit Mobil</th>
+                  <th>Lokasi & Tanggal</th>
+                  <th>Durasi</th>
+                  <th>Total</th>
+                  <th>Metode</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="user-history-tbody">
+                <!-- Diisi otomatis lewat app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODAL TAMBAH / EDIT MOBIL (ADMIN) ================= -->
+    <div id="car-modal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modal-car-title">Tambah Unit Mobil</h3>
+          <button type="button" class="close-modal" onclick="closeCarModal()">
+            <i data-feather="x"></i>
+          </button>
+        </div>
+        <form id="form-car-crud" onsubmit="saveCarCRUD(event)">
+          <input type="hidden" id="crud-id-mobil" />
+          <div class="modal-grid">
+            <div class="form-group">
+              <label>Kategori Mobil</label>
+              <select id="crud-kategori" required></select>
+            </div>
+            <div class="form-group">
+              <label>Plat Nomor</label>
+              <input
+                type="text"
+                id="crud-plat"
+                placeholder="B 1234 CRC"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Merek</label>
+              <input
+                type="text"
+                id="crud-merek"
+                placeholder="Contoh: BMW"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Model</label>
+              <input
+                type="text"
+                id="crud-model"
+                placeholder="Contoh: i5 M60"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Tahun</label>
+              <input
+                type="number"
+                id="crud-tahun"
+                value="2024"
+                min="1990"
+                max="2026"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Jumlah Kursi</label>
+              <input
+                type="number"
+                id="crud-kursi"
+                value="5"
+                min="2"
+                max="12"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Transmisi</label>
+              <select id="crud-transmisi">
+                <option value="Automatic">Automatic</option>
+                <option value="CVT">CVT</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Bahan Bakar</label>
+              <select id="crud-bbm">
+                <option value="Bensin">Bensin</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Listrik">Listrik (EV)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Harga Sewa / Hari (Rp)</label>
+              <input
+                type="number"
+                id="crud-harga"
+                placeholder="500000"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Status Unit</label>
+              <select id="crud-status">
+                <option value="tersedia">Tersedia</option>
+                <option value="disewa">Disewa</option>
+                <option value="perawatan">Perawatan</option>
+              </select>
+            </div>
+            <div class="form-group" style="grid-column: span 2">
+              <label>Foto Mobil (JPG / PNG / WEBP)</label>
+              <input
+                type="file"
+                id="crud-gambar"
+                accept="image/png, image/jpeg, image/webp"
+              />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-outline-dark"
+              onclick="closeCarModal()"
+            >
+              Batal
+            </button>
+            <button type="submit" class="btn-primary">Simpan Data</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer id="kontak" class="footer">
+      <div class="container footer-grid">
+        <div>
+          <a
+            href="#beranda"
+            class="logo footer-logo"
+            onclick="showView('landing')"
+            >CarRent Clasic</a
+          >
+          <p>Rental mobil dengan pengalaman digital yang cepat dan nyaman.</p>
+        </div>
+        <div class="footer-contact">
+          <p class="icon-inline">
+            <i data-feather="phone"></i> +62 865-9386-0153
+          </p>
+          <p class="icon-inline">
+            <i data-feather="mail"></i> halo@carrentclasic.id
+          </p>
+          <p class="icon-inline">
+            <i data-feather="map-pin"></i> Jl. Kelapa Dua No. 67, tanggerang
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
